@@ -1,0 +1,39 @@
+Welcome to the Pipeline-miRNA wiki!
+
+Create the sample sheet
+
+You can find an example of a sample sheet in the pipeline folder (`samplesheet.tsv`), it contain the following columns
+
+|Column name|Description|
+|---|---|
+|rawsample|An unique identifier of the raw samples|
+|sample_name|An unique identifier for the samples|
+|lane|Lane number, for multi-lane data|
+|read1|filename for the first read rawsample|
+
+Some hints how to populate the samplesheet easily. We assume that your files are named consistently (meaning, file names are such that different levels can be split easily.) If your files are not labeled nicely, this would be a good timepoint to do some manual (or automatic) filename curation.
+
+First, we create the column content for the rawsample like this
+
+```
+ls FASTQ/RAW/ | cut -d'_' -f1-4 | uniq > rawsample
+```
+
+Alternative, if there are different styles how file names are created, it might be better to use a 'double' delimiter, e.g. at `_S` for the sample name and `_R` for the rawfile name. In that case use `awk` like this `ls FASTQ/RAW | awk -F'_R' '{ print $1 }'`
+
+Then, we proceed with the other columns in a similar way (here, we operate then on the `rawsample`-file, to ensure the correct number of rows.
+
+``` 
+# Create the column files
+  ls FASTQ/RAW | awk -F'_R' '{ print $1 }'| sort | uniq > rawsample
+  awk -F'_S' '{ print $1 }' rawsample > sample_name
+  awk -F'_L' '{ print "L"$2 }' rawsample > lane
+# Paste the proper file endings to the rawsamples
+  sed -e 's/$/_R1_001.fastq.gz/' rawsample > read1
+# Combine the files
+  paste -d'\t' rawsample sample_name lane read1 > samplesheet.tsv
+# Add the header line
+  sed -i '1s/^/rawsample\tsample_name\tlane\tread1\n/' samplesheet.tsv
+# Remove the temporary files
+  rm rawsample sample_name lane read1
+```
