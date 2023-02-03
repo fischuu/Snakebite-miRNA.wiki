@@ -37,3 +37,10 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 # Remove the temporary files
   rm rawsample sample_name lane read1
 ```
+
+
+You can download the corresponding tRNA reference file from here:
+
+http://gtrnadb.ucsc.edu/index.html
+
+The PhiX genome you will get from here:
