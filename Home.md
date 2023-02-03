@@ -44,3 +44,7 @@ You can download the corresponding tRNA reference file from here:
 http://gtrnadb.ucsc.edu/index.html
 
 The PhiX genome you will get from here:
+
+
+The mature and hairpin.fa files you will get from here:
+https://www.mirbase.org/
