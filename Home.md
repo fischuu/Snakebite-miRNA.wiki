@@ -48,3 +48,18 @@ The PhiX genome you will get from here:
 
 The mature and hairpin.fa files you will get from here:
 https://www.mirbase.org/
+
+We can also provide sample information to the pipeline. The information is then used to add colours to the PCA et al plots. For that, create a sample info file in the format:
+
+1. first column needs to contain the sample name
+2. consecutive columns contain group information
+3. Header line required, first column name e.g. sampleID, and the consecutive columns contain the corresponding grouping information like this:
+4. The file need to be tab-separated
+
+```
+sampleID    group    time
+sample_1    1    T1
+sample_2    1    T2
+sample_3    2    T1
+sample_4    2    T2
+```
